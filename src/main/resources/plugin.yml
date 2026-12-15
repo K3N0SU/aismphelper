@@ -1,0 +1,123 @@
+name: AiSMPHelper
+
+version: '${version}'
+
+main: io.github.k3n0su.aismp.AiSmpHelperPlugin
+
+api-version: '1.21'
+
+description: Locally-hosted AI server administrator — natural language administration, server awareness and moderation assistance.
+
+author: K3N0SU
+
+website: https://github.com/K3N0SU/aismphelper
+
+load: POSTWORLD
+
+folia-supported: false
+
+softdepend:
+  - LuckPerms
+  - Essentials
+  - WorldEdit
+  - FastAsyncWorldEdit
+  - WorldGuard
+  - CoreProtect
+  - PlaceholderAPI
+  - Vault
+  - Citizens
+  - DiscordSRV
+  - dynmap
+  - BlueMap
+  - Geyser-Spigot
+  - floodgate
+  - spark
+  - packetevents
+
+commands:
+  ai:
+    description: Talk to the AI administrator, or run an AI subcommand.
+    usage: |-
+      /ai <request in plain English>
+      /ai status | inspect <player> | explain <player> [question] | alerts | watch <player>
+      /ai memory | analyze | model | tools | context | integrations | reload
+    permission: aismp.use
+    permission-message: You do not have access to the AI administrator.
+    aliases: [aismp, aihelper]
+
+permissions:
+  aismp.owner:
+    description: 'Unrestricted access, including destructive actions and raw command dispatch.'
+    default: op
+    children:
+      aismp.admin: true
+  aismp.admin:
+    description: 'Full administration: mutate world and player state, manage plugins and tasks.'
+    default: false
+    children:
+      aismp.mod: true
+  aismp.mod:
+    description: 'Investigation and moderation assistance: inspect, question, alerts, watch.'
+    default: false
+    children:
+      aismp.use: true
+      aismp.status: true
+      aismp.inspect: true
+      aismp.explain: true
+      aismp.alerts: true
+      aismp.alerts.review: true
+      aismp.alerts.receive: true
+      aismp.watch: true
+      aismp.analyze: true
+      aismp.memory: true
+      aismp.model: true
+      aismp.tools: true
+      aismp.context: true
+  aismp.use:
+    description: Use the /ai command at all. Without this the command is invisible.
+    default: false
+  aismp.status:
+    description: View server metrics, AI backend health and capture statistics.
+    default: false
+  aismp.inspect:
+    description: View a player's behavioural anomaly profile.
+    default: false
+  aismp.explain:
+    description: Ask the AI to explain a player's profile in natural language.
+    default: false
+  aismp.alerts:
+    description: List and read behavioural alerts.
+    default: false
+  aismp.alerts.review:
+    description: Confirm, dismiss or reopen alerts, adjusting future confidence scoring.
+    default: false
+  aismp.watch:
+    description: Put a player under high-frequency live observation.
+    default: false
+  aismp.analyze:
+    description: Trigger an immediate off-cadence analysis pass.
+    default: false
+  aismp.memory:
+    description: Inspect the AI's persistent memory and stored player baselines.
+    default: false
+  aismp.memory.forget:
+    description: Permanently delete a player's stored baseline and history.
+    default: false
+  aismp.model:
+    description: View scoring weights, moderator feedback multipliers and AI backend settings.
+    default: false
+  aismp.tools:
+    description: List the AI's available tools and their required permission tier.
+    default: false
+  aismp.context:
+    description: View the raw server context block the AI is given.
+    default: false
+  aismp.reload:
+    description: Reload configuration, scoring model and baselines from disk.
+    default: op
+  aismp.alerts.receive:
+    description: Receive in-game behavioural alerts as they are raised.
+    default: false
+  aismp.bypass:
+    description: Exempt this player from behavioural profiling entirely.
+    default: false

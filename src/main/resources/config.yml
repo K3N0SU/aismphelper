@@ -1,0 +1,117 @@
+ai:
+  backend: ollama
+  base-url: http://localhost:11434
+  model: qwen2.5:14b-instruct
+  embedding-model: ''
+  api-key: ''
+  temperature: 0.2
+  top-p: 0.9
+  context-tokens: 8192
+  max-output-tokens: 1024
+  request-timeout: 120s
+  connect-timeout: 5s
+  max-retries: 2
+  streaming: true
+  keep-alive-seconds: 300
+
+directives:
+  persona: AiSMPHelper
+  system-prompt: ''
+  system-prompt-mode: append
+  rules:
+    - Never punish a player based only on behavioural analysis. Recommend manual review instead.
+    - Explain what you changed after every action, in one sentence.
+    - Prefer the least destructive action that satisfies the request.
+    - If a request is ambiguous, ask which of the plausible readings was meant.
+  server-info:
+    - 'Add facts about your server here, e.g. its gamemode, house rules, or what each world is for.'
+  hard-constraints:
+    forbidden-tools: []
+    forbidden-commands:
+      - '^\s*/?op\s'
+      - '^\s*/?deop\s'
+      - '^\s*/?stop\s*$'
+      - '^\s*/?pex\s'
+      - '^\s*/?lp\s+user\s+\S+\s+permission\s+set'
+    protected-players: []
+    protected-worlds: []
+    max-affected-players: -1
+    always-confirm: []
+
+security:
+  confirmation-timeout: 60s
+  requests-per-minute: 20
+  burst: 5
+  allow-raw-commands: false
+  command-blacklist:
+    - '^\s*/?stop\s*$'
+    - '^\s*/?restart\s*$'
+    - '^\s*/?reload\s*$'
+  min-tps-for-heavy-ops: 17.0
+  max-concurrent-requests: 3
+
+reasoning:
+  max-steps: 8
+  max-wall-clock: 5m
+  json-repair-attempts: 2
+  deterministic-fallback: true
+  intent-classifier: true
+  tool-catalogue-tokens: 1800
+  response-cache-size: 64
+  response-cache-ttl: 2m
+
+context:
+  max-tokens: 3000
+  cache-ttl: 5s
+  include-log-tail: true
+  log-tail-lines: 40
+  include-inventories: false
+  max-players-listed: 30
+
+memory:
+  enabled: true
+  max-records: 5000
+  recall-limit: 6
+  conversation-turns: 8
+  consolidate-after: 30d
+
+behavior:
+  enabled: true
+  analysis-interval: 30s
+  watch-interval: 5s
+  min-samples-per-metric: 40
+  min-session-minutes: 20
+  baseline-flush-interval: 120s
+  evict-after: 10m
+  use-packetevents: true
+  worker-threads: 2
+  exempt-game-modes:
+    - CREATIVE
+    - SPECTATOR
+
+alerts:
+  enabled: true
+  min-confidence: 0.7
+  cooldown: 10m
+  max-open: 50
+  notify-staff: true
+  retain-for: 30d
+
+metrics:
+  sample-interval: 1s
+  history-samples: 300
+  track-chunk-counts: true
+
+logging:
+  log-to-console: true
+  log-to-file: true
+  file-name: audit.log
+  max-file-size-mb: 16
+  keep-files: 5
+  redact-ips: true
+  log-prompts: false
+
+integrations:
+  enabled: true
+  disabled: []
+  map-url: ''
